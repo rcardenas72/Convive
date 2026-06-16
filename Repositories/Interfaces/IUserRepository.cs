@@ -17,5 +17,10 @@ namespace Condominio.Web.Repositories.Interfaces
         Task<List<AppUser>> GetPagedAsync(int pageNumber, int pageSize);
         Task<int> CountAsync();
         Task<List<AppUser>> GetActiveAsync();
+        Task<AppUser?> GetByEmailAsync(string email);
+        Task<AppUser?> GetByGoogleIdAsync(string googleId);
+        Task<AppUser?> GetByIdWithRoleAsync(int id);
+        Task<bool> EmailExistsAsync(string email);
+        Task<bool> PhoneExistsAsync(string telefono);
     }
 }

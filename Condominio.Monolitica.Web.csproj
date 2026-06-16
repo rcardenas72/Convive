@@ -8,7 +8,7 @@
 
     <!-- Configuración de plantilla -->
     <IsPackable>true</IsPackable>
-    <PackageType>Condominio</PackageType>
+    <PackageType>Template</PackageType>
     <IncludeContentInPack>true</IncludeContentInPack>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <ContentTargetFolders>content</ContentTargetFolders>
@@ -16,13 +16,13 @@
     <!-- Metadata del paquete -->
     <PackageId>Monolitica.Condominio</PackageId>
     <Title>Plantilla Monolítica con .NET Core</Title>
-    <Version>1.1.6</Version>
+    <Version>1.1.7</Version>
     <Authors></Authors>
     <Description>
       Una plantilla para crear aplicaciones monolíticas con .NET Core,
       configurada con una estructura modular y buenas prácticas.
     </Description>
-    <PackageTags>dotnet-new;condominio;monolitic</PackageTags>
+    <PackageTags>dotnet-new;template;monolitic</PackageTags>
 
     <!-- Necesario para que no se excluyan carpetas como Views, wwwroot -->
     <NoDefaultExcludes>true</NoDefaultExcludes>
@@ -32,7 +32,15 @@
 
   <!-- Incluir absolutamente todo el proyecto -->
   <ItemGroup>
-    <None Include="**\*" Exclude="bin\**;obj\**;*.nupkg;*.nuspec;**\.gitignore;appsettings.Development.json;**\.vs\**;*.csproj.user;**\.git\**;nupkg\**;.github/workflows/publish-nuget.yml" Pack="true" PackagePath="content" />
+    <None Include="**\*" Exclude="bin\**;obj\**;*.nupkg;*.nuspec;**\.gitignore;appsettings.Development.json;**\.vs\**;*.csproj.user;**\.git\**;nupkg\**;.github/workflows/publish-nuget.yml;tests\**" Pack="true" PackagePath="content" />
+  </ItemGroup>
+
+  <!-- Excluir archivos de test de la compilación del proyecto principal -->
+  <ItemGroup>
+    <Compile Remove="tests\**\*.cs" />
+    <Content Remove="tests\**\*" />
+    <EmbeddedResource Remove="tests\**\*" />
+    <None Remove="tests\**\*" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,9 +57,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Identity.Web" Version="3.15.1" />
-    <PackageReference Include="Microsoft.Identity.Web.MicrosoftGraph" Version="3.15.1" />
-    <PackageReference Include="Microsoft.Identity.Web.UI" Version="3.15.1" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
     <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />

@@ -5,6 +5,10 @@ VisualStudioVersion = 17.8.34525.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Condominio.Monolitica.Web", "Condominio.Monolitica.Web.csproj", "{C90B552A-C307-4618-896B-28174CCEFE3A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{EA45C105-A227-4DC2-8B22-1E50689A9BBC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Condominio.Monolitica.Web.Tests", "tests\Condominio.Monolitica.Web.Tests\Condominio.Monolitica.Web.Tests.csproj", "{00B3570A-3F65-4CC6-97ED-43E05EEAD8DD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,11 +19,18 @@ Global
 		{C90B552A-C307-4618-896B-28174CCEFE3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C90B552A-C307-4618-896B-28174CCEFE3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C90B552A-C307-4618-896B-28174CCEFE3A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00B3570A-3F65-4CC6-97ED-43E05EEAD8DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00B3570A-3F65-4CC6-97ED-43E05EEAD8DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00B3570A-3F65-4CC6-97ED-43E05EEAD8DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00B3570A-3F65-4CC6-97ED-43E05EEAD8DD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {54591F16-93EA-4E6A-928E-5E7B790C2DED}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{00B3570A-3F65-4CC6-97ED-43E05EEAD8DD} = {EA45C105-A227-4DC2-8B22-1E50689A9BBC}
 	EndGlobalSection
 EndGlobal

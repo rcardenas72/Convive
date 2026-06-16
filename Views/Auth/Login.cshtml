@@ -1,0 +1,62 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "_LayoutAuth";
+}
+
+<h2 class="text-center mb-4">@ViewData["Title"]</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.InfoMessage))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @Model.InfoMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<form asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label for="UserName" class="form-label">Nombre de usuario</label>
+        <input asp-for="UserName" class="form-control" placeholder="Ingrese su nombre de usuario" required autofocus />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-shield-lock"></i> Ingresar
+        </button>
+    </div>
+</form>
+
+<hr class="my-4" />
+
+<div class="d-grid gap-2">
+    <a asp-action="LoginOtp" class="btn btn-outline-primary">
+        Ingresar con OTP
+    </a>
+
+    <a asp-action="LoginGoogle" class="btn btn-outline-danger">
+        Ingresar con Google
+    </a>
+
+    @if (Model.HasDeviceToken)
+    {
+        <a asp-action="LoginPin" class="btn btn-outline-secondary">
+            Ingresar con PIN
+        </a>
+    }
+</div>
+
+@section scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

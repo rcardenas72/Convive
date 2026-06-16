@@ -20,7 +20,7 @@
                     <a class="nav-link" href="@Url.Action("Profile", "Account")">Mi Perfil</a>
                 </li>
                 <li class="nav-item">
-                    <form asp-action="Logout" asp-controller="Account" method="post" class="d-inline">
+                    <form asp-action="Logout" asp-controller="Auth" method="post" class="d-inline">
                         @Html.AntiForgeryToken()
                         <button type="submit" class="nav-link btn btn-link">Cerrar Sesión</button>
                     </form>

@@ -21,24 +21,24 @@
             var path = context.Request.Path.Value?.ToLower() ?? "";
 
             // Evitar redirección en loop o rutas abiertas
-    var isSafePath =
-        path.StartsWith("/account/completelogin") ||
-        path.StartsWith("/account/logout") ||
-        path.StartsWith("/error") ||
-        path.StartsWith("/css") || path.StartsWith("/js") || path.StartsWith("/images");
+            var isSafePath =
+                path.StartsWith("/auth/login") ||
+                path.StartsWith("/auth/logout") ||
+                path.StartsWith("/error") ||
+                path.StartsWith("/css") || path.StartsWith("/js") || path.StartsWith("/images");
 
-    if (isSafePath)
-    {
-        await _next(context);
-        return;
-    }
+            if (isSafePath)
+            {
+                await _next(context);
+                return;
+            }
 
-    // Si no se ha cargado la sesión aún, redirige al login
-    if (string.IsNullOrEmpty(context.Session.GetString("UserName")))
-    {
-        context.Response.Redirect("/Account/CompleteLogin");
-        return;
-    }
+            // Si no se ha cargado la sesión aún, redirige al login
+            if (string.IsNullOrEmpty(context.Session.GetString("UserName")))
+            {
+                context.Response.Redirect("/Auth/Login");
+                return;
+            }
 
             await _next(context);
         }

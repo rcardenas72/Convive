@@ -13,6 +13,14 @@ namespace Condominio.Web.Mappings
         [MapperIgnoreTarget(nameof(AppUser.InsDate))]
         [MapperIgnoreTarget(nameof(AppUser.UpdUser))]
         [MapperIgnoreTarget(nameof(AppUser.UpdDate))]
+        [MapperIgnoreTarget(nameof(AppUser.Telefono))]
+        [MapperIgnoreTarget(nameof(AppUser.ApartamentoId))]
+        [MapperIgnoreTarget(nameof(AppUser.Apartamento))]
+        [MapperIgnoreTarget(nameof(AppUser.PinHash))]
+        [MapperIgnoreTarget(nameof(AppUser.PinEnabled))]
+        [MapperIgnoreTarget(nameof(AppUser.GoogleId))]
+        [MapperIgnoreTarget(nameof(AppUser.PropietarioTipo))]
+        [MapperIgnoreTarget(nameof(AppUser.MustChangePin))]
         public partial AppUser UserFormToEntity(UserFormViewModel source);
 
         [MapperIgnoreSource(nameof(AppUser.Role))]
@@ -22,6 +30,14 @@ namespace Condominio.Web.Mappings
         [MapperIgnoreSource(nameof(AppUser.InsDate))]
         [MapperIgnoreSource(nameof(AppUser.UpdUser))]
         [MapperIgnoreSource(nameof(AppUser.UpdDate))]
+        [MapperIgnoreSource(nameof(AppUser.Telefono))]
+        [MapperIgnoreSource(nameof(AppUser.ApartamentoId))]
+        [MapperIgnoreSource(nameof(AppUser.Apartamento))]
+        [MapperIgnoreSource(nameof(AppUser.PinHash))]
+        [MapperIgnoreSource(nameof(AppUser.PinEnabled))]
+        [MapperIgnoreSource(nameof(AppUser.GoogleId))]
+        [MapperIgnoreSource(nameof(AppUser.PropietarioTipo))]
+        [MapperIgnoreSource(nameof(AppUser.MustChangePin))]
         [MapperIgnoreTarget(nameof(UserFormViewModel.Roles))]
         public partial UserFormViewModel EntityToUserForm(AppUser source);
 
@@ -31,6 +47,14 @@ namespace Condominio.Web.Mappings
         [MapperIgnoreTarget(nameof(AppUser.InsDate))]
         [MapperIgnoreTarget(nameof(AppUser.UpdUser))]
         [MapperIgnoreTarget(nameof(AppUser.UpdDate))]
+        [MapperIgnoreTarget(nameof(AppUser.Telefono))]
+        [MapperIgnoreTarget(nameof(AppUser.ApartamentoId))]
+        [MapperIgnoreTarget(nameof(AppUser.Apartamento))]
+        [MapperIgnoreTarget(nameof(AppUser.PinHash))]
+        [MapperIgnoreTarget(nameof(AppUser.PinEnabled))]
+        [MapperIgnoreTarget(nameof(AppUser.GoogleId))]
+        [MapperIgnoreTarget(nameof(AppUser.PropietarioTipo))]
+        [MapperIgnoreTarget(nameof(AppUser.MustChangePin))]
         public partial void Map(UserFormViewModel source, [MappingTarget] AppUser target);
 
         [MapperIgnoreSource(nameof(PermissionFormViewModel.Roles))]

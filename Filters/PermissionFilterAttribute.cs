@@ -23,9 +23,7 @@ namespace Condominio.Web.Filters
             var permissionRepository = httpContext.RequestServices.GetRequiredService<IPermissionRepository>();
             var claimsPrincipal = httpContext.User;
 
-            var email = claimsPrincipal?.Claims.FirstOrDefault(c => c.Type == "preferred_username")?.Value
-                        ?? claimsPrincipal?.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
-            var username = !string.IsNullOrWhiteSpace(email) ? email.Split('@')[0] : null;
+            var username = claimsPrincipal?.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
 
             if (string.IsNullOrEmpty(username))
                 username = httpContext.Session.GetString("UserName");

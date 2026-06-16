@@ -23,7 +23,8 @@ namespace Condominio.Web.Repositories
         {
             return await _context.Users
                 .AsNoTracking()
-                .Include(u => u.Role) 
+                .Include(u => u.Role)
+                .Include(u => u.Apartamento)
                 .FirstOrDefaultAsync(x => x.UserName == userName);
         }
 
@@ -120,6 +121,44 @@ namespace Condominio.Web.Repositories
                 .Where(p => p.IsActive)
                 .ToListAsync();
         }
-    }
 
+        public async Task<AppUser?> GetByEmailAsync(string email)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Include(u => u.Role)
+                .Include(u => u.Apartamento)
+                .FirstOrDefaultAsync(u => u.Email.ToUpper().Trim() == email.ToUpper().Trim());
+        }
+
+        public async Task<AppUser?> GetByGoogleIdAsync(string googleId)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Include(u => u.Role)
+                .Include(u => u.Apartamento)
+                .FirstOrDefaultAsync(u => u.GoogleId == googleId);
+        }
+
+        public async Task<AppUser?> GetByIdWithRoleAsync(int id)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Include(u => u.Role)
+                .Include(u => u.Apartamento)
+                .FirstOrDefaultAsync(u => u.UserId == id);
+        }
+
+        public async Task<bool> EmailExistsAsync(string email)
+        {
+            return await _context.Users
+                .AnyAsync(u => u.Email.ToUpper().Trim() == email.ToUpper().Trim());
+        }
+
+        public async Task<bool> PhoneExistsAsync(string telefono)
+        {
+            return await _context.Users
+                .AnyAsync(u => u.Telefono == telefono);
+        }
+    }
 }

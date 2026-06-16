@@ -161,5 +161,13 @@ namespace Condominio.Web.Services
         public async Task<Result<AppUser?>> GetProfileAsync(string username)
             => await ExecuteAsync(() => _repository.GetUserInfoAsync(username), $"Error al obtener perfil de {username}", "Error al obtener el perfil del usuario.");
 
+        public async Task<Result<AppUser?>> GetByEmailAsync(string email)
+            => await ExecuteAsync(() => _repository.GetByEmailAsync(email), $"Error al obtener usuario por email {email}", "Error al obtener el usuario.");
+
+        public async Task<Result<AppUser?>> GetByGoogleIdAsync(string googleId)
+            => await ExecuteAsync(() => _repository.GetByGoogleIdAsync(googleId), $"Error al obtener usuario por GoogleId", "Error al obtener el usuario.");
+
+        public async Task<Result<AppUser?>> GetByUserIdAsync(int userId)
+            => await ExecuteAsync(() => _repository.GetByIdAsync(userId), $"Error al obtener usuario por ID {userId}", "Error al obtener el usuario.");
     }
 }

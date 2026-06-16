@@ -1,8 +1,5 @@
 using Condominio.Web.Middleware;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.Identity.Web;
-using Microsoft.Identity.Web.UI;
 using Condominio.Web.Services;
 using Condominio.Web.Data;
 using Microsoft.EntityFrameworkCore;
@@ -25,16 +22,24 @@ builder.Configuration
     .AddEnvironmentVariables("Condominio__")
     .AddUserSecrets<Program>(optional: true);
 
-// Configurar autenticación
-builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-    .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-    .EnableTokenAcquisitionToCallDownstreamApi()
-    .AddInMemoryTokenCaches();
+// Configurar autenticación con cookies propia
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Auth/Login";
+        options.LogoutPath = "/Auth/Logout";
+        options.AccessDeniedPath = "/Error/403";
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+        options.SlidingExpiration = true;
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+    });
 
 // Agregar soporte para sesion y acceso a HttpContext
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // Tiempo de expiracion de la sesion
+    options.IdleTimeout = TimeSpan.FromMinutes(60); // Tiempo de expiracion de la sesion (60 min según RN-AUT-11)
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
     options.Cookie.SameSite = SameSiteMode.Lax;
@@ -47,7 +52,6 @@ if (builder.Environment.IsDevelopment())
 {
     mvcBuilder.AddRazorRuntimeCompilation();
 }
-mvcBuilder.AddMicrosoftIdentityUI();
 
 builder.Services.AddAuthorization(options =>
 {
@@ -59,7 +63,6 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
-
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -67,6 +70,13 @@ builder.Services.AddRateLimiter(options =>
     options.AddFixedWindowLimiter("LoginPolicy", opt =>
     {
         opt.PermitLimit = 5;
+        opt.Window = TimeSpan.FromMinutes(1);
+        opt.QueueLimit = 0;
+    });
+
+    options.AddFixedWindowLimiter("AuthPolicy", opt =>
+    {
+        opt.PermitLimit = 10;
         opt.Window = TimeSpan.FromMinutes(1);
         opt.QueueLimit = 0;
     });
@@ -90,6 +100,13 @@ builder.Services.AddScoped<IPermissionRepository, PermissionRepository>();
 builder.Services.AddScoped<IPermissionService, PermissionService>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<AuditInterceptor>();
+
+// Nuevos servicios de autenticación propia
+builder.Services.AddScoped<IOtpCodeRepository, OtpCodeRepository>();
+builder.Services.AddScoped<IApartamentoRepository, ApartamentoRepository>();
+builder.Services.AddScoped<IOtpService, OtpService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IPreRegisterService, PreRegisterService>();
 
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<AppMapper>();

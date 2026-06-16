@@ -48,10 +48,8 @@
             </li>
         }
 
-        <!-- Administración (Tablas maestras) -->
-        @if ((permissions?.Any(p => new[] {
-        "Example1"
-        }.Contains(p)) ?? false) || isAdmin)
+        <!-- Administración -->
+        @if (isAdmin)
         {
             <li class="nav-item dropdown">
                 <a href="#" class="nav-link dropdown-toggle text-start w-100" id="adminDropdown"
@@ -59,11 +57,8 @@
                     Administración
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="adminDropdown">
-                    @if ((permissions?.Contains("Example1") ?? false) || isAdmin)
-                    {
-                        <li><a class="dropdown-item" href="@Url.Action("Index", "Example1")">Example 1</a></li>
-                    }
-
+                    <li><a class="dropdown-item" href="@Url.Action("PreRegister", "AdminAuth")">Pre-registro de Vecinos</a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("GenerateOtp", "AdminAuth")">Generar OTP</a></li>
                 </ul>
             </li>
         }
@@ -114,8 +109,8 @@
                 </li>
             }
 
-            <!-- Administración (Tablas maestras) -->
-            @if ((permissions?.Any(p => new[] { "Example1" }.Contains(p)) ?? false) || isAdmin)
+            <!-- Administración -->
+            @if (isAdmin)
             {
                 <li class="nav-item dropdown">
                     <a href="#" class="offcanvas-nav-link dropdown-toggle text-start w-100" id="offcanvasAdminDropdown"
@@ -123,10 +118,8 @@
                         Administración
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="offcanvasAdminDropdown">
-                        @if ((permissions?.Contains("Example1") ?? false) || isAdmin)
-                        {
-                            <li><a class="dropdown-item" href="@Url.Action("Index", "Example1")">Example 1</a></li>
-                        }
+                        <li><a class="dropdown-item" href="@Url.Action("PreRegister", "AdminAuth")">Pre-registro de Vecinos</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("GenerateOtp", "AdminAuth")">Generar OTP</a></li>
                     </ul>
                 </li>
             }

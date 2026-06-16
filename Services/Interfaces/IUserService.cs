@@ -3,7 +3,6 @@ using Condominio.Web.Models;
 using Condominio.Web.Models.DTOs;
 using Condominio.Web.Services.Utils;
 
-
 namespace Condominio.Web.Services.Interfaces
 {
     public interface IUserService
@@ -19,5 +18,8 @@ namespace Condominio.Web.Services.Interfaces
         Task<Result<AppUser?>> GetByUserNameAsync(string userName);
         Task<Result<List<AppUser>>> GetActiveAsync();
         Task<Result<AppUser?>> GetProfileAsync(string username);
+        Task<Result<AppUser?>> GetByEmailAsync(string email);
+        Task<Result<AppUser?>> GetByGoogleIdAsync(string googleId);
+        Task<Result<AppUser?>> GetByUserIdAsync(int userId);
     }
 }

@@ -1,0 +1,57 @@
+@model SetupPinViewModel
+@{
+    ViewData["Title"] = "Configurar PIN";
+    Layout = "_LayoutAuth";
+}
+
+<h2 class="text-center mb-4">@ViewData["Title"]</h2>
+
+<p class="text-muted text-center mb-4">
+    Configure un PIN de 4 dígitos para acceso rápido en futuros inicios de sesión.
+</p>
+
+<form asp-action="SetupPin" method="post">
+    @Html.AntiForgeryToken()
+
+    @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
+
+    <div class="mb-3">
+        <label asp-for="CurrentPin" class="form-label">PIN Actual</label>
+        <input asp-for="CurrentPin" class="form-control form-control-lg text-center"
+               placeholder="****" maxlength="4" inputmode="numeric" pattern="[0-9]*"
+               autocomplete="off" />
+        <small class="text-muted">Si ya tiene un PIN configurado, ingréselo para cambiarlo.</small>
+        <span asp-validation-for="CurrentPin" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewPin" class="form-label">Nuevo PIN</label>
+        <input asp-for="NewPin" class="form-control form-control-lg text-center"
+               placeholder="****" maxlength="4" inputmode="numeric" pattern="[0-9]*"
+               autocomplete="off" required />
+        <span asp-validation-for="NewPin" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConfirmPin" class="form-label">Confirmar PIN</label>
+        <input asp-for="ConfirmPin" class="form-control form-control-lg text-center"
+               placeholder="****" maxlength="4" inputmode="numeric" pattern="[0-9]*"
+               autocomplete="off" required />
+        <span asp-validation-for="ConfirmPin" class="text-danger"></span>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">Guardar PIN</button>
+    </div>
+</form>
+
+<div class="text-center mt-3">
+    <a asp-action="Index" asp-controller="Home" class="text-decoration-none">Omitir por ahora</a>
+</div>
+
+@section scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

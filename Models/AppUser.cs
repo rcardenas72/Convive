@@ -43,6 +43,32 @@ namespace Condominio.Web.Models
         [DisplayName("Activo")]
         public bool IsActive { get; set; } = true;
 
+        [StringLength(11)]
+        [Display(Name = "Teléfono")]
+        public string Telefono { get; set; } = string.Empty;
+
+        [Display(Name = "Apartamento")]
+        public int ApartamentoId { get; set; }
+
+        // Navegación
+        public Apartamento Apartamento { get; set; } = null!;
+
+        [Display(Name = "Hash PIN")]
+        public string? PinHash { get; set; }
+
+        [Display(Name = "PIN Habilitado")]
+        public bool PinEnabled { get; set; }
+
+        [Display(Name = "Google ID")]
+        public string? GoogleId { get; set; }
+
+        [StringLength(20)]
+        [Display(Name = "Tipo de Propietario")]
+        public string PropietarioTipo { get; set; } = string.Empty; // "Propietario" o "Inquilino"
+
+        [Display(Name = "Debe cambiar PIN")]
+        public bool MustChangePin { get; set; }
+
         public string FullName => $"{FirstName} {LastName}";
     }
 }
